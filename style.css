@@ -1,3 +1,7 @@
+/* ========================================= */
+/* 1. CONFIGURAÇÕES GLOBAIS E VARIÁVEIS     */
+/* ========================================= */
+
 html { 
     scroll-behavior: smooth; 
 }
@@ -8,10 +12,37 @@ html {
     box-sizing: border-box; 
 }
 
+:root {
+    --bg-dark: #121212;
+    --bg-card: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-muted: #cccccc;
+    --accent-gold: #c9a227;        /* Dourado Nobre */
+    --accent-gold-hover: #e5b82e;  /* Dourado Iluminado (Hover) */
+    --border-subtle: rgba(201, 162, 39, 0.2);
+}
+
 body { 
     font-family: 'Segoe UI', Arial, sans-serif; 
     color: #333; 
+    background-color: var(--bg-dark);
 }
+
+/* Animação Scroll Reveal */
+.reveal { 
+    opacity: 0; 
+    transform: translateY(40px); 
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out; 
+}
+
+.reveal.active { 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+
+/* ========================================= */
+/* 2. NAVBAR                                 */
+/* ========================================= */
 
 .navbar { 
     display: flex; 
@@ -27,7 +58,7 @@ body {
 .logo { 
     font-size: 1.5rem; 
     font-weight: bold; 
-    color: #e67e22; 
+    color: var(--accent-gold); 
 }
 
 .navbar ul { 
@@ -53,13 +84,21 @@ body {
     bottom: 0; 
     width: 0; 
     height: 3px; 
-    background-color: #e67e22; 
+    background-color: var(--accent-gold); 
     transition: width 0.3s ease; 
 }
 
 .navbar ul li a:hover::after { 
     width: 100%; 
 }
+
+.nav-instagram {
+    color: var(--accent-gold) !important;
+}
+
+/* ========================================= */
+/* 3. HERO SECTION                           */
+/* ========================================= */
 
 .hero { 
     height: 100vh; 
@@ -85,19 +124,22 @@ h1 {
 
 .btn-join { 
     display: inline-block; 
-    background: #e67e22; 
-    color: white; 
+    background: var(--accent-gold); 
+    color: #0d0d0d; 
     padding: 1.2rem 2.5rem; 
     text-decoration: none; 
     font-weight: bold; 
     font-size: 1.2rem; 
     border-radius: 5px; 
     margin-bottom: 1rem; 
-    transition: background 0.3s; 
+    transition: all 0.3s ease; 
+    box-shadow: 0 4px 15px rgba(201, 162, 39, 0.3);
 }
 
 .btn-join:hover { 
-    background: #d35400; 
+    background: var(--accent-gold-hover); 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201, 162, 39, 0.45);
 }
 
 .discount { 
@@ -106,10 +148,14 @@ h1 {
     color: white; 
 }
 
+/* ========================================= */
+/* 4. SOBRE NÓS                              */
+/* ========================================= */
+
 .about { 
-    padding: 6rem 2rem; 
-    background-color: #121212; 
-    color: #f5f5f5; 
+    padding: 7rem 2rem; 
+    background-color: var(--bg-dark); 
+    color: var(--text-primary); 
 }
 
 .about-container { 
@@ -117,83 +163,199 @@ h1 {
     margin: 0 auto; 
 }
 
-.about-intro { 
-    text-align: center; 
-    max-width: 850px; 
-    margin: 0 auto 5rem auto; 
+/* Layout Split (Texto + Imagem Principal) */
+.about-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
+    margin-bottom: 6rem; 
 }
 
-.about-intro h2 { 
-    font-size: 3rem; 
-    text-transform: uppercase; 
-    letter-spacing: 2px; 
-    margin-bottom: 1.5rem; 
-    color: #ffffff; 
+.about-text-column {
+    text-align: left; 
 }
 
-.about-intro p { 
-    font-size: 1.25rem; 
-    line-height: 1.8; 
-    color: #cccccc; 
-    margin-bottom: 1.5rem; 
-    text-align: center; 
+.about-tag {
+    color: var(--accent-gold);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0.8rem;
 }
 
+.about-text-column h2 {
+    font-size: 2.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.about-text-column p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+}
+
+.about-image-column .image-wrapper {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.about-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.about-image-column:hover .about-img {
+    transform: scale(1.04);
+}
+
+/* Cabeçalho Secundário */
 .about-header { 
     text-align: center; 
-    margin-bottom: 3rem; 
+    margin-bottom: 3.5rem; 
 }
 
 .about-header h2 { 
-    font-size: 2.5rem; 
+    font-size: 2.3rem; 
     text-transform: uppercase; 
     letter-spacing: 1.5px; 
     margin-bottom: 0.8rem; 
-    color: #ffffff; 
+    color: var(--text-primary); 
 }
 
 .about-subtitle { 
-    font-size: 1.2rem; 
+    font-size: 1.15rem; 
     color: #aaaaaa; 
     max-width: 650px; 
     margin: 0 auto; 
 }
 
+/* Grid de Cards */
 .about-grid { 
     display: grid; 
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
     gap: 2rem; 
     align-items: stretch; 
+    margin-bottom: 5rem;
 }
 
 .about-card { 
-    background-color: #1a1a1a; 
-    border: 1px solid #333333; 
+    background-color: var(--bg-card); 
+    border: 1px solid #2a2a2a; 
     padding: 2.5rem 2rem; 
-    border-radius: 8px; 
+    border-radius: 10px; 
     display: flex; 
     flex-direction: column; 
     justify-content: flex-start; 
     text-align: left; 
-    transition: transform 0.3s ease, border-color 0.3s ease; 
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; 
 }
 
 .about-card:hover { 
-    transform: translateY(-5px); 
-    border-color: #e67e22; 
+    transform: translateY(-8px); 
+    border-color: var(--accent-gold); 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(201, 162, 39, 0.15);
+}
+
+.card-image-wrapper {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.about-card:hover .card-img {
+    transform: scale(1.05);
+}
+
+.card-icon {
+    color: var(--accent-gold);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
 }
 
 .about-card h3 { 
-    font-size: 1.6rem; 
-    margin-bottom: 1rem; 
-    color: #e67e22; 
+    font-size: 1.4rem; 
+    margin-bottom: 0.8rem; 
+    color: var(--text-primary); 
 }
 
 .about-card p { 
-    font-size: 1.1rem; 
-    line-height: 1.7; 
-    color: #cccccc; 
+    font-size: 1rem; 
+    line-height: 1.6; 
+    color: var(--text-muted); 
 }
+
+/* Call to Action (CTA) em Sobre Nós */
+.about-cta {
+    text-align: center;
+    background: linear-gradient(180deg, rgba(201, 162, 39, 0.08) 0%, rgba(26, 26, 26, 0.6) 100%);
+    border: 1px solid var(--border-subtle);
+    padding: 3.5rem 2rem;
+    border-radius: 12px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.about-cta h3 {
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.about-cta p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.btn-cta-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    background-color: var(--accent-gold);
+    color: #0d0d0d;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 1.1rem 2.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(201, 162, 39, 0.25);
+}
+
+.btn-cta-gold:hover {
+    background-color: var(--accent-gold-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201, 162, 39, 0.4);
+}
+
+/* ========================================= */
+/* 5. FAQS SECTION                           */
+/* ========================================= */
 
 .faqs-section { 
     padding: 6rem 2rem; 
@@ -212,15 +374,15 @@ h1 {
 }
 
 .faqs-header h2 { 
-    font-size: 2.8rem; 
+    font-size: 2.6rem; 
     text-transform: uppercase; 
-    letter-spacing: 2px; 
+    letter-spacing: 1.5px; 
     margin-bottom: 1rem; 
     color: #ffffff; 
 }
 
 .faqs-subtitle { 
-    font-size: 1.2rem; 
+    font-size: 1.15rem; 
     color: #aaaaaa; 
 }
 
@@ -238,38 +400,41 @@ h1 {
 
 .faq-question-card { 
     background-color: #1f1f1f; 
-    border: 1px solid #333; 
+    border: 1px solid var(--border-subtle); 
     border-radius: 8px; 
     padding: 1.5rem 2rem; 
     display: flex; 
     justify-content: space-between; 
     align-items: center; 
     cursor: pointer; 
-    transition: border-color 0.3s ease, background-color 0.3s ease; 
+    transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease; 
 }
 
 .faq-question-card h3 { 
-    font-size: 1.2rem; 
+    font-size: 1.15rem; 
     font-weight: 600; 
     color: #fff; 
     flex: 1;
-    padding-right: 1rem;
+    padding-right: 1.5rem;
+    line-height: 1.4;
 }
 
 .faq-icon { 
     font-size: 1.5rem; 
-    color: #e67e22; 
+    font-weight: bold;
+    color: var(--accent-gold); 
     transition: transform 0.3s ease; 
 }
 
 .faq-question-card:hover { 
-    border-color: #e67e22; 
-    background-color: #252525; 
+    border-color: var(--accent-gold); 
+    background-color: #242424; 
+    box-shadow: 0 0 12px rgba(201, 162, 39, 0.15);
 }
 
 .faq-answer-card { 
     background-color: #161616; 
-    border: 1px solid #2a2a2a; 
+    border: 1px solid rgba(255, 255, 255, 0.05); 
     border-radius: 8px; 
     max-height: 0; 
     overflow: hidden; 
@@ -279,28 +444,35 @@ h1 {
 }
 
 .faq-answer-card p { 
-    font-size: 1.1rem; 
+    font-size: 1.05rem; 
     line-height: 1.7; 
     color: #cccccc; 
 }
 
-.faq-wrapper.active .faq-answer-card { 
+/* Estado Aberto do Accordion (Usa .faq-open para não matar o .active do Scroll Reveal) */
+.faq-wrapper.faq-open .faq-answer-card { 
     max-height: 250px; 
     opacity: 1; 
     padding: 1.5rem 2rem; 
 }
 
-.faq-wrapper.active .faq-icon { 
+.faq-wrapper.faq-open .faq-icon { 
     transform: rotate(45deg); 
 }
 
-.faq-wrapper.active .faq-question-card { 
-    border-color: #e67e22; 
+.faq-wrapper.faq-open .faq-question-card { 
+    border-color: var(--accent-gold); 
+    background-color: #242424;
+    box-shadow: 0 0 15px rgba(201, 162, 39, 0.2);
 }
+
+/* ========================================= */
+/* 6. CONTACT SECTION                        */
+/* ========================================= */
 
 .contact-section { 
     padding: 6rem 2rem; 
-    background-color: #121212; 
+    background-color: var(--bg-dark); 
     color: #f5f5f5; 
     text-align: center; 
 }
@@ -325,7 +497,7 @@ h1 {
 }
 
 .contact-box { 
-    background-color: #1a1a1a; 
+    background-color: var(--bg-card); 
     border: 1px solid #333333; 
     border-radius: 10px; 
     padding: 2rem 2.5rem; 
@@ -344,24 +516,59 @@ h1 {
     margin: 0; 
 }
 
+.contact-buttons-wrapper {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
 .contact-whatsapp-btn { 
     display: inline-block; 
-    background-color: #e67e22; 
-    color: white; 
+    background-color: var(--accent-gold); 
+    color: #0d0d0d; 
     padding: 1rem 2rem; 
     text-decoration: none; 
     font-weight: bold; 
     font-size: 1.1rem; 
     border-radius: 5px; 
-    transition: background-color 0.3s ease, transform 0.2s ease; 
+    transition: all 0.3s ease; 
+    box-shadow: 0 4px 15px rgba(201, 162, 39, 0.25);
 }
 
 .contact-whatsapp-btn:hover { 
-    background-color: #d35400; 
+    background-color: var(--accent-gold-hover); 
     transform: translateY(-2px); 
+    box-shadow: 0 6px 20px rgba(201, 162, 39, 0.4);
 }
 
-/* Botão Flutuante do WhatsApp */
+.contact-instagram-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: #ffffff;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(220, 39, 67, 0.3);
+}
+
+.contact-instagram-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 39, 67, 0.5);
+    opacity: 0.95;
+}
+
+/* ========================================= */
+/* 7. BOTÃO FLUTUANTE & FOOTER               */
+/* ========================================= */
+
 .whatsapp-float {
     position: fixed;
     width: 60px;
@@ -388,28 +595,16 @@ h1 {
 
 .footer { 
     padding: 2rem; 
-    background-color: #121212; 
+    background-color: var(--bg-dark); 
     color: #888; 
     text-align: center; 
     font-size: 0.9rem; 
 }
 
-.reveal { 
-    opacity: 0; 
-    transform: translateY(40px); 
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out; 
-}
-
-.reveal.active { 
-    opacity: 1; 
-    transform: translateY(0); 
-}
-
 /* ========================================= */
-/* MEDIA QUERIES (RESPONSIVIDADE)            */
+/* 8. RESPONSIVIDADE (MEDIA QUERIES)        */
 /* ========================================= */
 
-/* Para Tablets e Notebooks Menores (até 992px) */
 @media (max-width: 992px) {
     .navbar {
         padding: 1.2rem 2rem;
@@ -419,12 +614,24 @@ h1 {
         font-size: 3.5rem;
     }
 
-    .about-intro h2, .faqs-header h2, .contact-section h2 {
+    .about-split {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        margin-bottom: 4.5rem;
+    }
+
+    .about-img {
+        height: 320px;
+    }
+
+    .about-text-column h2, 
+    .about-header h2, 
+    .faqs-header h2, 
+    .contact-section h2 {
         font-size: 2.3rem;
     }
 }
 
-/* Para Celulares e Telas Menores (até 768px) */
 @media (max-width: 768px) {
     .navbar {
         flex-direction: column;
@@ -449,15 +656,37 @@ h1 {
         font-size: 1.1rem;
     }
 
-    .about, .faqs-section, .contact-section {
+    .about, 
+    .faqs-section, 
+    .contact-section {
         padding: 4rem 1.2rem;
     }
 
-    .about-intro h2, .faqs-header h2, .contact-section h2 {
-        font-size: 2rem;
+    .about-text-column h2, 
+    .about-header h2, 
+    .faqs-header h2, 
+    .contact-section h2 {
+        font-size: 1.8rem;
     }
 
-    .about-intro p, .about-card p, .faq-answer-card p, .contact-section p {
+    .about-text-column p, 
+    .about-card p, 
+    .faq-answer-card p, 
+    .contact-section p {
+        font-size: 1rem;
+    }
+
+    .about-cta {
+        padding: 2.5rem 1.2rem;
+    }
+
+    .about-cta h3 {
+        font-size: 1.4rem;
+    }
+
+    .btn-cta-gold {
+        width: 100%;
+        padding: 1rem 1.5rem;
         font-size: 1rem;
     }
 
@@ -470,7 +699,12 @@ h1 {
         text-align: center;
     }
 
-    .contact-whatsapp-btn {
+    .contact-buttons-wrapper {
+        flex-direction: column;
+    }
+
+    .contact-whatsapp-btn,
+    .contact-instagram-btn {
         font-size: 1rem;
         padding: 0.9rem 1.2rem;
         text-align: center;
@@ -485,7 +719,6 @@ h1 {
     }
 }
 
-/* Para Celulares Muito Pequenos (até 480px) */
 @media (max-width: 480px) {
     h1 {
         font-size: 2.1rem;

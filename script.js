@@ -13,23 +13,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const hiddenElements = document.querySelectorAll('.reveal');
     hiddenElements.forEach((el) => observer.observe(el));
 
-    // 2. Interatividade do Card de FAQ Separado
+    // 2. Interatividade do Accordion de FAQ (Usa .faq-open para não conflitar com .active)
     const questionCards = document.querySelectorAll('.faq-question-card');
 
     questionCards.forEach(card => {
         card.addEventListener('click', () => {
             const currentWrapper = card.parentElement;
 
-            // Fecha as outras respostas se quiser que apenas uma fique aberta por vez
+            // Fecha os outros accordions mantendo apenas o atual
             const allWrappers = document.querySelectorAll('.faq-wrapper');
             allWrappers.forEach(wrapper => {
                 if (wrapper !== currentWrapper) {
-                    wrapper.classList.remove('active');
+                    wrapper.classList.remove('faq-open');
                 }
             });
 
-            // Abre ou fecha o card de resposta correspondente embaixo
-            currentWrapper.classList.toggle('active');
+            // Alterna a abertura do card clicado
+            currentWrapper.classList.toggle('faq-open');
         });
     });
 });
