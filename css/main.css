@@ -1,0 +1,8 @@
+/* css/main.css */
+@import 'variables.css';
+@import 'navbar.css';
+@import 'hero.css';
+@import 'about.css';
+@import 'faqs.css';
+@import 'contact.css';
+@import 'responsive.css';

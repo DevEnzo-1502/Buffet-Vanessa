@@ -1,0 +1,51 @@
+/* ========================================= */
+/* HERO SECTION                              */
+/* ========================================= */
+
+.hero { 
+    height: 100vh; 
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../img/foto-churrasco.jpeg') no-repeat center center / cover; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    text-align: center; 
+    padding: 0 1rem;
+}
+
+.hero-content { 
+    color: white; 
+}
+
+.hero h1 { 
+    font-size: 4.5rem; 
+    line-height: 1.1; 
+    margin-bottom: 1.5rem; 
+    text-transform: uppercase; 
+}
+
+.btn-join { 
+    display: inline-block; 
+    background: var(--accent-gold); 
+    color: #0d0d0d; 
+    padding: 1.2rem 2.5rem; 
+    text-decoration: none; 
+    font-weight: bold; 
+    font-size: 1.2rem; 
+    border-radius: 5px; 
+    margin-bottom: 1rem; 
+    transition: all 0.3s ease; 
+    box-shadow: 0 4px 15px rgba(201, 162, 39, 0.3);
+}
+
+.btn-join:hover { 
+    background: var(--accent-gold-hover); 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201, 162, 39, 0.45);
+}
+
+.discount { 
+    font-size: 1.3rem; 
+    letter-spacing: 1px; 
+    color: white; 
+}

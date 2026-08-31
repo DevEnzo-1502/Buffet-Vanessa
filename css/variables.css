@@ -1,0 +1,41 @@
+/* ========================================= */
+/* CONFIGURAÇÕES GLOBAIS E VARIÁVEIS         */
+/* ========================================= */
+
+html { 
+    scroll-behavior: smooth; 
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+:root {
+    --bg-dark: #121212;
+    --bg-card: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-muted: #cccccc;
+    --accent-gold: #c9a227;        /* Dourado Nobre */
+    --accent-gold-hover: #e5b82e;  /* Dourado Iluminado (Hover) */
+    --border-subtle: rgba(201, 162, 39, 0.2);
+}
+
+body { 
+    font-family: 'Segoe UI', Arial, sans-serif; 
+    color: var(--text-muted); 
+    background-color: var(--bg-dark);
+}
+
+/* Animação Scroll Reveal */
+.reveal { 
+    opacity: 0; 
+    transform: translateY(40px); 
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out; 
+}
+
+.reveal.active { 
+    opacity: 1; 
+    transform: translateY(0); 
+}
